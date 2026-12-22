@@ -36,8 +36,8 @@ import java.time.LocalDate;
 import java.util.*;
 
 @Service
-@AllArgsConstructor
-@Slf4j
+@AllArgsConstructor //ломбок
+@Slf4j//потключение логов
 public class OrderServiceImpl implements OrderService {
 
     private final OrdersRepository ordersRepository;
@@ -92,25 +92,18 @@ public class OrderServiceImpl implements OrderService {
 
         return totalAmount;
     }
-
+  // 1 2 3
     public List<ItemsEntity> searchItems(List<Long> itemIds) {
-
-        List<Long> uniqueIds = itemIds
-                .stream()
-                .distinct()
-                .toList();
-
         List<ItemsEntity> loadedItems;
-        if(uniqueIds.isEmpty()) {
+        if(itemIds.isEmpty()) {
             log.warn("Список товаров пуст");
             throw new ItemNotFoundException();
         }
-        loadedItems = itemsRepository.findAllById(uniqueIds);
-        if (uniqueIds.size() != loadedItems.size()) {
+        loadedItems = itemsRepository.findAllById(itemIds); // 2 3
+        if (itemIds.size() != loadedItems.size()) {
             log.warn("Часть товаров не найдена");
             throw new SomeItemsNotFoundException();
         }
-
         return loadedItems;
     }
 
@@ -227,6 +220,7 @@ public class OrderServiceImpl implements OrderService {
 
     }
 
+    @Override
     // изменение заказа; Новый статус, дата или добавление товаров
     @Transactional
     public OrdersDto patchOrder(

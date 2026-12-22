@@ -10,11 +10,11 @@ import java.util.List;
 
 public interface OrdersRepository extends JpaRepository<OrdersEntity, UUID> {
 
-    @Query(value = """
-        SELECT o.*
-        FROM public.orders o
-        """,nativeQuery = true)
-    List<OrdersEntity> findAllOrders();
+//    @Query(value = """
+//        SELECT o.*
+//        FROM public.orders o
+//        """,nativeQuery = true)
+//    List<OrdersEntity> findAllOrders();
 
     @Query(
             value = """

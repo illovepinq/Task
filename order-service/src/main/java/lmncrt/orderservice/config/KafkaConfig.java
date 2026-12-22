@@ -13,7 +13,7 @@ public class KafkaConfig {
     @Bean
     public NewTopic ordersEvent() {
         TopicBuilder topicBuilder = TopicBuilder.name("orders.events");
-        topicBuilder.partitions(1);
+        topicBuilder.partitions(5);
         topicBuilder.replicas(1);
         return topicBuilder.build();
     }

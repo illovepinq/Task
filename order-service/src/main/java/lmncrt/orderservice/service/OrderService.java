@@ -1,7 +1,9 @@
 package lmncrt.orderservice.service;
 
 
+import jakarta.validation.Valid;
 import lmncrt.orderservice.dto.OrdersDto;
+import lmncrt.orderservice.dto.PatchOrderDto;
 import lmncrt.orderservice.entity.ItemsEntity;
 import lmncrt.orderservice.entity.OrdersEntity;
 import lmncrt.orderservice.entity.OrdersIdempotencyEntity;
@@ -24,6 +26,10 @@ public interface OrderService {
 
     OrdersDto createOrder(UUID idempotencyKey, OrdersDto order);
 
-
+    public OrdersDto patchOrder(
+            UUID idempotencyKey,
+            UUID id,
+            @Valid PatchOrderDto patch
+    );
 
 }

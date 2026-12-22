@@ -72,7 +72,6 @@ public class OrderController {
         OrdersDto clientOrder = orderService.createOrder(idempotencyKey, order);
         log.info("Вызван метод создания нового заказа, результат = {}", clientOrder);
         return clientOrder;
-
     }
 
     @PatchMapping(value = "/{id}")
