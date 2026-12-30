@@ -31,7 +31,10 @@ public class OrderStatisticsRepository {
                                        countIf(status = 'COMPLETED') as completed_orders,
                                        countIf(status = 'CANCELLED') as cancelled_orders,
                                        sumIf(total_amount, status = 'COMPLETED') as total_amount_completed_orders,
-                                       if(count_orders = 0, 0, avg(total_amount)) as average_amount_orders
+                                       if(countIf(status = 'COMPLETED') = 0,
+                                               0,
+                                               avgIf(total_amount, status = 'COMPLETED')
+                                           ) as average_amount_orders
                                 from
                                     (select oe.order_id,
                                             oe.status,
@@ -156,7 +159,10 @@ public class OrderStatisticsRepository {
                                countIf(status = 'COMPLETED') as completed_orders,
                                countIf(status = 'CANCELLED') as cancelled_orders,
                                sumIf(total_amount, status = 'COMPLETED') as total_amount_completed_orders,
-                               if(count_orders = 0, 0, avg(total_amount)) as average_amount_orders
+                               if(countIf(status = 'COMPLETED') = 0,
+                                       0,
+                                       avgIf(total_amount, status = 'COMPLETED')
+                                   ) as average_amount_orders
                         from (select     
                                   oe.order_id,
                                   oe.user_id,
